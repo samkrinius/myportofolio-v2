@@ -116,6 +116,41 @@
     reveals.forEach((el) => el.classList.add('is-visible'));
   }
 
+  /* ---------- Tampilkan lebih banyak (Project & Sertifikat) ----------
+     Jumlah baris awal diatur lewat atribut data-rows di index.html. */
+  $$('[data-collapsible]').forEach((grid) => {
+    const rows = parseInt(grid.dataset.rows, 10) || 2;
+    const wrap = $(`[data-more-wrap="${grid.id}"]`);
+    const btn = $(`[data-more="${grid.id}"]`);
+    if (!wrap || !btn) return;
+    const items = Array.from(grid.children);
+    let expanded = false;
+
+    const columns = () => getComputedStyle(grid).gridTemplateColumns.split(' ').filter(Boolean).length || 1;
+
+    const render = () => {
+      const limit = columns() * rows;
+      const needsToggle = items.length > limit;
+      items.forEach((el, i) => {
+        const hide = needsToggle && !expanded && i >= limit;
+        el.classList.toggle('hidden', hide);
+        if (!hide) el.classList.add('is-visible');
+      });
+      wrap.classList.toggle('hidden', !needsToggle);
+      wrap.classList.toggle('flex', needsToggle);
+      btn.setAttribute('aria-expanded', String(expanded));
+      btn.textContent = expanded ? 'Tampilkan lebih sedikit' : `Lihat ${items.length - limit} ${btn.dataset.label} lainnya`;
+    };
+
+    btn.addEventListener('click', () => {
+      expanded = !expanded;
+      render();
+      if (!expanded) grid.closest('section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    window.addEventListener('resize', render);
+    render();
+  });
+
   /* ---------- Lightbox sertifikat ---------- */
   const box = $('#lightbox');
   const boxImg = $('#lightbox-img');
