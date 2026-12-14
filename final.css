@@ -1,4 +1,5 @@
-*,:after,:before {
+*,:after,:before
+{
     --tw-border-spacing-x:0;
     --tw-border-spacing-y:0;
     --tw-translate-x:0;
@@ -51,7 +52,8 @@
     --tw-contain-paint: ;
     --tw-contain-style:
 }
-::backdrop {
+::backdrop
+{
     --tw-border-spacing-x:0;
     --tw-border-spacing-y:0;
     --tw-translate-x:0;
@@ -92,5 +94,3 @@
     --tw-drop-shadow: ;
     --tw-backdrop-blur: ;
     --tw-backdrop-brightness: ;
-    --tw-backdrop-contrast: ;
-    --tw-backdrop-grayscale: ;
