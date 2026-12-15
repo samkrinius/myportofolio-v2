@@ -151,6 +151,12 @@
     render();
   });
 
+  /* ---------- Link lokasi: Apple Maps di perangkat Apple, Google Maps di lainnya ---------- */
+  const mapLink = $('[data-map]');
+  if (mapLink && /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent) && 'ontouchend' in document) {
+    mapLink.href = 'https://maps.apple.com/?q=Rawasari%2C%20Cempaka%20Putih%2C%20Jakarta%20Pusat';
+  }
+
   /* ---------- Lightbox sertifikat ---------- */
   const box = $('#lightbox');
   const boxImg = $('#lightbox-img');
